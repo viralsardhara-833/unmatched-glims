@@ -1,5 +1,3 @@
-Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (`ef6abef9-a832-4ea4-9381-5c73441cd710`), email (`era4production@gmail.com`), and Instagram (`@unmatched.glimpses`) all built in:
-
 ```html
 <!DOCTYPE html>
 <html lang="en">
@@ -49,6 +47,96 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
       margin: 0 auto;
     }
 
+    /* Scroll Blur-to-Sharp Reveal Animation */
+    .reveal {
+      opacity: 0;
+      filter: blur(14px);
+      transform: translateY(32px) scale(0.98);
+      transition:
+        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+        filter 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms);
+      will-change: opacity, filter, transform;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      filter: blur(0px);
+      transform: translateY(0) scale(1);
+    }
+
+    /* Click Ripple Effect */
+    .ripple-host {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .click-ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      transform: scale(0);
+      pointer-events: none;
+      animation: rippleExpand 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      z-index: 5;
+    }
+
+    .light-section .click-ripple,
+    .btn-primary .click-ripple,
+    .btn-nav .click-ripple,
+    .filter-btn.active .click-ripple {
+      background: rgba(230, 126, 53, 0.35);
+    }
+
+    @keyframes rippleExpand {
+      to {
+        transform: scale(3.5);
+        opacity: 0;
+      }
+    }
+
+    /* Global Click Pulse Ring (on screen tap/click) */
+    .tap-ring {
+      position: fixed;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.3);
+      z-index: 9999;
+      animation: tapRing 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes tapRing {
+      0% {
+        opacity: 0.9;
+        transform: translate(-50%, -50%) scale(0.3);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(2.4);
+      }
+    }
+
+    /* Card Filter Animation */
+    @keyframes cardUnblur {
+      0% {
+        opacity: 0;
+        filter: blur(10px);
+        transform: scale(0.95) translateY(14px);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .work-card.filter-pop {
+      animation: cardUnblur 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
     /* Navbar */
     .navbar {
       position: sticky;
@@ -58,9 +146,19 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
       justify-content: space-between;
       align-items: center;
       padding: 1.1rem 5%;
-      background: rgba(19, 20, 22, 0.92);
+      background: rgba(19, 20, 22, 0.78);
       backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-dark);
+      transition: background 0.35s ease, backdrop-filter 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(19, 20, 22, 0.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 0.85rem 5%;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
     .brand {
@@ -69,6 +167,11 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
       gap: 0.75rem;
       text-decoration: none;
       color: var(--text-light);
+      transition: transform 0.2s ease;
+    }
+
+    .brand:active {
+      transform: scale(0.96);
     }
 
     .brand-logo {
@@ -102,11 +205,16 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
       text-decoration: none;
       color: var(--text-light);
       font-size: 0.95rem;
-      transition: color 0.2s;
+      transition: color 0.2s, transform 0.15s ease;
+      display: inline-block;
     }
 
     .nav-links a:hover {
       color: var(--accent);
+    }
+
+    .nav-links a:active {
+      transform: scale(0.94);
     }
 
     .btn-nav {
@@ -128,12 +236,19 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
       background: none;
       border: none;
       cursor: pointer;
+      padding: 4px;
+      transition: transform 0.15s ease;
+    }
+
+    .menu-toggle:active {
+      transform: scale(0.9);
     }
 
     .menu-toggle span {
       width: 26px;
       height: 2px;
       background: var(--text-light);
+      transition: transform 0.3s ease, opacity 0.3s ease;
     }
 
     /* Typography & Buttons */
@@ -170,7 +285,11 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
       border: none;
       font-family: var(--font-body);
       font-size: 0.95rem;
-      transition: all 0.25s ease;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.95) !important;
     }
 
     .btn-primary {
@@ -181,6 +300,7 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
     .btn-primary:hover {
       background: var(--accent-hover);
       transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(230, 126, 53, 0.28);
     }
 
     .btn-outline {
@@ -191,6 +311,7 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
     .btn-outline:hover {
       border-color: var(--accent);
       color: var(--accent);
+      transform: translateY(-2px);
     }
 
     .btn-full {
@@ -205,6 +326,11 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
       justify-content: space-between;
       padding-top: 6rem;
       background: radial-gradient(circle at 80% 20%, rgba(230, 126, 53, 0.14), transparent 45%);
+    }
+
+    .hero-scroll-fx {
+      transition: filter 0.1s linear, opacity 0.1s linear, transform 0.1s linear;
+      will-change: filter, opacity, transform;
     }
 
     .hero-content {
@@ -289,11 +415,16 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.25s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .service-card:hover {
       transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .service-card:active {
+      transform: scale(0.98);
     }
 
     .highlight-card {
@@ -324,6 +455,12 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
       text-decoration: none;
       font-weight: 700;
       color: var(--accent);
+      display: inline-block;
+      transition: transform 0.15s ease;
+    }
+
+    .service-link:active {
+      transform: scale(0.95);
     }
 
     /* Portfolio */
@@ -342,7 +479,11 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
       cursor: pointer;
       font-family: var(--font-body);
       font-size: 0.9rem;
-      transition: all 0.2s;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:active {
+      transform: scale(0.92);
     }
 
     .filter-btn.active,
@@ -364,7 +505,8 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
       border-radius: 6px;
       overflow: hidden;
       border: 1px solid var(--border-dark);
-      transition: transform 0.3s ease;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
     .work-card.hide {
@@ -373,17 +515,22 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
 
     .work-card:hover {
       transform: translateY(-4px);
+      border-color: rgba(230, 126, 53, 0.5);
+    }
+
+    .work-card:active {
+      transform: scale(0.97);
     }
 
     .work-thumb {
       height: 240px;
       background-size: cover;
       background-position: center;
-      transition: transform 0.4s ease;
+      transition: transform 0.45s ease;
     }
 
     .work-card:hover .work-thumb {
-      transform: scale(1.04);
+      transform: scale(1.05);
     }
 
     .work-info {
@@ -401,6 +548,81 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
     .work-info h3 {
       font-size: 1.2rem;
       margin-top: 0.4rem;
+    }
+
+    /* Portfolio Click Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(12, 13, 15, 0.75);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-box {
+      width: min(720px, 100%);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-dark);
+      border-radius: 10px;
+      overflow: hidden;
+      transform: scale(0.92);
+      filter: blur(8px);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+    }
+
+    .lightbox.open .lightbox-box {
+      transform: scale(1);
+      filter: blur(0px);
+    }
+
+    .lightbox-img {
+      width: 100%;
+      height: min(420px, 55vh);
+      object-fit: cover;
+      display: block;
+    }
+
+    .lightbox-body {
+      padding: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .lightbox-close {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      border: 1px solid var(--border-dark);
+      padding: 0.55rem 1.1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .lightbox-close:active {
+      transform: scale(0.94);
     }
 
     /* Behind section */
@@ -471,10 +693,16 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
       text-decoration: none;
       font-weight: 700;
       font-size: 1.05rem;
+      display: inline-block;
+      transition: color 0.2s, transform 0.15s ease;
     }
 
     .contact-details a:hover {
       color: var(--accent);
+    }
+
+    .contact-details a:active {
+      transform: scale(0.96);
     }
 
     .booking-form {
@@ -512,6 +740,7 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
       color: var(--text-light);
       font-family: var(--font-body);
       font-size: 0.95rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .form-group input:focus,
@@ -519,6 +748,7 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
     .form-group textarea:focus {
       outline: none;
       border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(230, 126, 53, 0.16);
     }
 
     .form-status {
@@ -559,10 +789,16 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
     .footer-links a {
       color: var(--text-muted);
       text-decoration: none;
+      transition: color 0.2s, transform 0.15s ease;
+      display: inline-block;
     }
 
     .footer-links a:hover {
       color: var(--accent);
+    }
+
+    .footer-links a:active {
+      transform: scale(0.95);
     }
 
     /* Responsive */
@@ -583,7 +819,8 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
         top: 100%;
         left: 0;
         width: 100%;
-        background: var(--bg-dark);
+        background: rgba(19, 20, 22, 0.96);
+        backdrop-filter: blur(18px);
         flex-direction: column;
         padding: 1.5rem 5%;
         border-bottom: 1px solid var(--border-dark);
@@ -594,12 +831,21 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
         display: flex;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        filter: none;
+        transform: none;
+        transition: none;
+      }
+    }
   </style>
 </head>
 <body>
 
   <!-- Navigation -->
-  <header class="navbar">
+  <header class="navbar" id="navbar">
     <a href="#" class="brand">
       <img src="logo.png" alt="Unmatched Glims Logo" width="38" height="38" class="brand-logo" onerror="this.style.display='none'" />
       <span class="brand-name">unmatched<span>glims</span></span>
@@ -614,25 +860,27 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
       <a href="#services">Services</a>
       <a href="#work">Work</a>
       <a href="#behind">Behind</a>
-      <a href="#book" class="btn-nav">Book Now</a>
+      <a href="#book" class="btn-nav ripple-host">Book Now</a>
     </nav>
   </header>
 
   <!-- Hero Section -->
   <section class="hero">
-    <div class="container hero-content">
-      <p class="eyebrow">FILM & PHOTO PRODUCTION</p>
-      <h1>Stories made to <span class="accent">stand apart.</span></h1>
-      <p class="hero-sub">
-        Weddings · Events · Content. Crafting cinematic visuals and timeless frames tailored to moments that matter.
-      </p>
-      <div class="hero-actions">
-        <a href="#book" class="btn btn-primary">Book Your Date</a>
-        <a href="#work" class="btn btn-outline">Explore Work</a>
+    <div class="container hero-scroll-fx" id="heroScrollFx">
+      <div class="hero-content">
+        <p class="eyebrow reveal" style="--delay: 0ms;">FILM & PHOTO PRODUCTION</p>
+        <h1 class="reveal" style="--delay: 110ms;">Stories made to <span class="accent">stand apart.</span></h1>
+        <p class="hero-sub reveal" style="--delay: 220ms;">
+          Weddings · Events · Content. Crafting cinematic visuals and timeless frames tailored to moments that matter.
+        </p>
+        <div class="hero-actions reveal" style="--delay: 320ms;">
+          <a href="#book" class="btn btn-primary ripple-host">Book Your Date</a>
+          <a href="#work" class="btn btn-outline ripple-host">Explore Work</a>
+        </div>
       </div>
     </div>
 
-    <div class="hero-strip">
+    <div class="hero-strip reveal" style="--delay: 380ms;">
       <span>WEDDINGS</span>
       <span>•</span>
       <span>EVENTS</span>
@@ -648,13 +896,13 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
   <!-- Services Section -->
   <section id="services" class="section light-section">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header reveal">
         <p class="eyebrow dark">WHAT WE DO</p>
         <h2>Production Pillars</h2>
       </div>
 
       <div class="services-grid">
-        <article class="service-card">
+        <article class="service-card reveal ripple-host" style="--delay: 0ms;">
           <span class="service-num">01</span>
           <h3>Weddings</h3>
           <p>
@@ -663,7 +911,7 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
           <a href="#book" class="service-link" data-service="Wedding">Inquire for Weddings →</a>
         </article>
 
-        <article class="service-card highlight-card">
+        <article class="service-card highlight-card reveal ripple-host" style="--delay: 120ms;">
           <span class="service-num">02</span>
           <h3>Events</h3>
           <p>
@@ -672,7 +920,7 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
           <a href="#book" class="service-link" data-service="Event">Inquire for Events →</a>
         </article>
 
-        <article class="service-card">
+        <article class="service-card reveal ripple-host" style="--delay: 240ms;">
           <span class="service-num">03</span>
           <h3>Content</h3>
           <p>
@@ -687,22 +935,22 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
   <!-- Portfolio / Work Section -->
   <section id="work" class="section dark-section">
     <div class="container">
-      <div class="section-header row-header">
+      <div class="section-header row-header reveal">
         <div>
           <p class="eyebrow">PORTFOLIO</p>
           <h2>Selected Work</h2>
         </div>
 
         <div class="filter-buttons" role="group" aria-label="Filter Portfolio">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="weddings">Weddings</button>
-          <button class="filter-btn" data-filter="events">Events</button>
-          <button class="filter-btn" data-filter="content">Content</button>
+          <button class="filter-btn ripple-host active" data-filter="all">All</button>
+          <button class="filter-btn ripple-host" data-filter="weddings">Weddings</button>
+          <button class="filter-btn ripple-host" data-filter="events">Events</button>
+          <button class="filter-btn ripple-host" data-filter="content">Content</button>
         </div>
       </div>
 
       <div class="work-grid">
-        <div class="work-card" data-category="weddings">
+        <div class="work-card reveal ripple-host" style="--delay: 0ms;" data-category="weddings" data-title="Aarav & Meera — Udaipur" data-tag="Wedding Film" data-img="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85">
           <div class="work-thumb" style="background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80');"></div>
           <div class="work-info">
             <span class="tag">Wedding Film</span>
@@ -710,7 +958,7 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
           </div>
         </div>
 
-        <div class="work-card" data-category="events">
+        <div class="work-card reveal ripple-host" style="--delay: 100ms;" data-category="events" data-title="Midnight Sound Festival" data-tag="Live Event" data-img="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85">
           <div class="work-thumb" style="background-image: url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80');"></div>
           <div class="work-info">
             <span class="tag">Live Event</span>
@@ -718,7 +966,7 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
           </div>
         </div>
 
-        <div class="work-card" data-category="content">
+        <div class="work-card reveal ripple-host" style="--delay: 200ms;" data-category="content" data-title="Kinetic Studio Campaign" data-tag="Brand Content" data-img="https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=1200&q=85">
           <div class="work-thumb" style="background-image: url('https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=900&q=80');"></div>
           <div class="work-info">
             <span class="tag">Brand Content</span>
@@ -726,7 +974,7 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
           </div>
         </div>
 
-        <div class="work-card" data-category="weddings">
+        <div class="work-card reveal ripple-host" style="--delay: 0ms;" data-category="weddings" data-title="Golden Hour Vows" data-tag="Editorial Photo" data-img="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85">
           <div class="work-thumb" style="background-image: url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80');"></div>
           <div class="work-info">
             <span class="tag">Editorial Photo</span>
@@ -734,7 +982,7 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
           </div>
         </div>
 
-        <div class="work-card" data-category="content">
+        <div class="work-card reveal ripple-host" style="--delay: 100ms;" data-category="content" data-title="Urban Motion Lookbook" data-tag="Commercial" data-img="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=85">
           <div class="work-thumb" style="background-image: url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80');"></div>
           <div class="work-info">
             <span class="tag">Commercial</span>
@@ -742,7 +990,7 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
           </div>
         </div>
 
-        <div class="work-card" data-category="events">
+        <div class="work-card reveal ripple-host" style="--delay: 200ms;" data-category="events" data-title="Design Forward Summit" data-tag="Corporate" data-img="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=85">
           <div class="work-thumb" style="background-image: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80');"></div>
           <div class="work-info">
             <span class="tag">Corporate</span>
@@ -753,14 +1001,31 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
     </div>
   </section>
 
+  <!-- Lightbox Modal on Portfolio Click -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-box">
+      <img src="" alt="" class="lightbox-img" id="lightboxImg" />
+      <div class="lightbox-body">
+        <div>
+          <span class="eyebrow" id="lightboxTag" style="margin-bottom: 0.25rem; display: block;"></span>
+          <h3 id="lightboxTitle"></h3>
+        </div>
+        <div style="display: flex; gap: 0.75rem; align-items: center;">
+          <a href="#book" class="btn btn-primary ripple-host" id="lightboxBookBtn">Book Similar</a>
+          <button class="lightbox-close ripple-host" id="lightboxClose">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Behind the Lens / About -->
   <section id="behind" class="section orange-section">
     <div class="container behind-grid">
-      <div>
+      <div class="reveal">
         <p class="eyebrow dark">BEHIND THE LENS</p>
         <h2>Raw moments. Precision craft.</h2>
       </div>
-      <div class="behind-text">
+      <div class="behind-text reveal" style="--delay: 140ms;">
         <p>
           Unmatched Glims is an independent film & photo production house obsessed with honest storytelling. Whether it’s a three-day wedding celebration, a packed cultural event, or a fast-paced brand campaign, we blend cinema-grade gear with an unobtrusive, story-first approach.
         </p>
@@ -785,7 +1050,7 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
   <!-- Booking & Inquiry Section -->
   <section id="book" class="section dark-section booking-section">
     <div class="container booking-grid">
-      <div class="booking-info">
+      <div class="booking-info reveal">
         <p class="eyebrow">BOOKING & ENQUIRIES</p>
         <h2>Book your wedding, event, or content shoot.</h2>
         <p>
@@ -804,7 +1069,7 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
         </div>
       </div>
 
-      <form id="bookingForm" class="booking-form" action="https://api.web3forms.com/submit" method="POST">
+      <form id="bookingForm" class="booking-form reveal" style="--delay: 140ms;" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="ef6abef9-a832-4ea4-9381-5c73441cd710" />
         <input type="hidden" name="subject" value="New Booking Inquiry - Unmatched Glims" />
 
@@ -852,7 +1117,7 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
           <textarea id="message" name="message" rows="4" placeholder="Share event details, deliverables needed (reels, full film, photos), or estimated budget..." required></textarea>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+        <button type="submit" class="btn btn-primary btn-full ripple-host" id="submitBtn">
           Send Booking Inquiry
         </button>
 
@@ -877,6 +1142,68 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
+    // Scroll Blur-Reveal Observer
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // Navbar Blur & Hero Scroll Defocus
+    const navbar = document.getElementById('navbar');
+    const heroScrollFx = document.getElementById('heroScrollFx');
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y > 40) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+
+      if (heroScrollFx) {
+        const progress = Math.min(y / 520, 1);
+        const blurAmount = (progress * 8).toFixed(2);
+        const opacityAmount = (1 - progress * 0.65).toFixed(2);
+        const shiftY = (progress * 28).toFixed(1);
+        heroScrollFx.style.filter = `blur(${blurAmount}px)`;
+        heroScrollFx.style.opacity = opacityAmount;
+        heroScrollFx.style.transform = `translateY(${shiftY}px)`;
+      }
+    }, { passive: true });
+
+    // Global Tap / Click Ring Animation
+    document.addEventListener('click', (e) => {
+      const ring = document.createElement('span');
+      ring.className = 'tap-ring';
+      ring.style.left = e.clientX + 'px';
+      ring.style.top = e.clientY + 'px';
+      document.body.appendChild(ring);
+      ring.addEventListener('animationend', () => ring.remove());
+    });
+
+    // Ripple Animation Inside Buttons & Cards
+    document.querySelectorAll('.ripple-host').forEach(host => {
+      host.addEventListener('click', function (e) {
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const ripple = document.createElement('span');
+        ripple.className = 'click-ripple';
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+        ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+        this.appendChild(ripple);
+        ripple.addEventListener('animationend', () => ripple.remove());
+      });
+    });
+
+    // Mobile Menu
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
 
@@ -890,6 +1217,7 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
       });
     });
 
+    // Portfolio Filter with Blur-Pop Animation
     const filterBtns = document.querySelectorAll('.filter-btn');
     const workCards = document.querySelectorAll('.work-card');
 
@@ -902,8 +1230,12 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
 
         workCards.forEach(card => {
           const category = card.getAttribute('data-category');
+          card.classList.remove('filter-pop');
           if (filter === 'all' || category === filter) {
             card.classList.remove('hide');
+            card.classList.add('in-view');
+            void card.offsetWidth;
+            card.classList.add('filter-pop');
           } else {
             card.classList.add('hide');
           }
@@ -911,6 +1243,40 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
       });
     });
 
+    // Portfolio Lightbox on Click
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxTag = document.getElementById('lightboxTag');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const lightboxBookBtn = document.getElementById('lightboxBookBtn');
+
+    workCards.forEach(card => {
+      card.addEventListener('click', () => {
+        lightboxImg.src = card.getAttribute('data-img');
+        lightboxImg.alt = card.getAttribute('data-title');
+        lightboxTitle.textContent = card.getAttribute('data-title');
+        lightboxTag.textContent = card.getAttribute('data-tag');
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxBookBtn.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+    });
+
+    // Auto-Select Inquiry Category from Service Cards
     const serviceLinks = document.querySelectorAll('.service-link');
     const inquirySelect = document.getElementById('inquiryType');
 
@@ -923,6 +1289,7 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
       });
     });
 
+    // Form Submission
     const bookingForm = document.getElementById('bookingForm');
     const formStatus = document.getElementById('formStatus');
     const submitBtn = document.getElementById('submitBtn');
@@ -964,8 +1331,3 @@ Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (
 </body>
 </html>
 ```
-
-### Final Check
-1. Open **`index.html`** on GitHub → click the **Pencil icon** → replace everything with the code above → click **Commit changes**.
-2. Wait ~20 seconds, open **`https://unmatched-glims.vercel.app`**, and press **`Ctrl + Shift + R`**.
-3. Scroll to the bottom, submit a quick test inquiry, and check **`era4production@gmail.com`** (including Spam/Promotions for the very first email)!
