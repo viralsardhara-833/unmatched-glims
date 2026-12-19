@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unmatched Glims | Film & Photo Production</title>
+  <meta name="description" content="Stories made to stand apart. Weddings, Events, and Brand Content film & photo production." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <a href="#" class="brand">
+      <!-- Replace src with your logo file, or keep text fallback -->
+      <img src="logo.png" alt="Unmatched Glims Logo" class="brand-logo" onerror="this.style.display='none'" />
+      <span class="brand-name">unmatched<span>glims</span></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#behind">Behind</a>
+      <a href="#book" class="btn-nav">Book Now</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-content">
+      <p class="eyebrow">FILM & PHOTO PRODUCTION</p>
+      <h1>Stories made to <span class="accent">stand apart.</span></h1>
+      <p class="hero-sub">
+        Weddings · Events · Content. Crafting cinematic visuals and timeless frames tailored to moments that matter.
+      </p>
+      <div class="hero-actions">
+        <a href="#book" class="btn btn-primary">Book Your Date</a>
+        <a href="#work" class="btn btn-outline">Explore Work</a>
+      </div>
+    </div>
+
+    <div class="hero-strip">
+      <span>WEDDINGS</span>
+      <span>•</span>
+      <span>EVENTS</span>
+      <span>•</span>
+      <span>COMMERCIAL CONTENT</span>
+      <span>•</span>
+      <span>CINEMATOGRAPHY</span>
+      <span>•</span>
+      <span>EDITORIAL PHOTO</span>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="section light-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow dark">WHAT WE DO</p>
+        <h2>Production Pillars</h2>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <span class="service-num">01</span>
+          <h3>Weddings</h3>
+          <p>
+            Intimate, documentary-style wedding films and editorial photography that capture raw emotion without feeling staged.
+          </p>
+          <a href="#book" class="service-link" data-service="Wedding">Inquire for Weddings →</a>
+        </article>
+
+        <article class="service-card highlight-card">
+          <span class="service-num">02</span>
+          <h3>Events</h3>
+          <p>
+            High-energy multi-cam coverage, same-day edits, and sharp photography for festivals, corporate summits, and private galas.
+          </p>
+          <a href="#book" class="service-link" data-service="Event">Inquire for Events →</a>
+        </article>
+
+        <article class="service-card">
+          <span class="service-num">03</span>
+          <h3>Content</h3>
+          <p>
+            Scroll-stopping brand films, social reels, product campaigns, and visual storytelling built to elevate modern brands.
+          </p>
+          <a href="#book" class="service-link" data-service="Content">Inquire for Content →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio / Work Section -->
+  <section id="work" class="section dark-section">
+    <div class="container">
+      <div class="section-header row-header">
+        <div>
+          <p class="eyebrow">PORTFOLIO</p>
+          <h2>Selected Work</h2>
+        </div>
+
+        <div class="filter-buttons" role="group" aria-label="Filter Portfolio">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="weddings">Weddings</button>
+          <button class="filter-btn" data-filter="events">Events</button>
+          <button class="filter-btn" data-filter="content">Content</button>
+        </div>
+      </div>
+
+      <div class="work-grid">
+        <!-- Replace background-image URLs with your actual photos or video thumbnails -->
+        <div class="work-card" data-category="weddings">
+          <div class="work-thumb" style="background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80');"></div>
+          <div class="work-info">
+            <span class="tag">Wedding Film</span>
+            <h3>Aarav & Meera — Udaipur</h3>
+          </div>
+        </div>
+
+        <div class="work-card" data-category="events">
+          <div class="work-thumb" style="background-image: url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80');"></div>
+          <div class="work-info">
+            <span class="tag">Live Event</span>
+            <h3>Midnight Sound Festival</h3>
+          </div>
+        </div>
+
+        <div class="work-card" data-category="content">
+          <div class="work-thumb" style="background-image: url('https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=900&q=80');"></div>
+          <div class="work-info">
+            <span class="tag">Brand Content</span>
+            <h3>Kinetic Studio Campaign</h3>
+          </div>
+        </div>
+
+        <div class="work-card" data-category="weddings">
+          <div class="work-thumb" style="background-image: url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80');"></div>
+          <div class="work-info">
+            <span class="tag">Editorial Photo</span>
+            <h3>Golden Hour Vows</h3>
+          </div>
+        </div>
+
+        <div class="work-card" data-category="content">
+          <div class="work-thumb" style="background-image: url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80');"></div>
+          <div class="work-info">
+            <span class="tag">Commercial</span>
+            <h3>Urban Motion Lookbook</h3>
+          </div>
+        </div>
+
+        <div class="work-card" data-category="events">
+          <div class="work-thumb" style="background-image: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80');"></div>
+          <div class="work-info">
+            <span class="tag">Corporate</span>
+            <h3>Design Forward Summit</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Behind the Lens / About -->
+  <section id="behind" class="section orange-section">
+    <div class="container behind-grid">
+      <div>
+        <p class="eyebrow dark">BEHIND THE LENS</p>
+        <h2>Raw moments. Precision craft.</h2>
+      </div>
+      <div class="behind-text">
+        <p>
+          Unmatched Glims is an independent film & photo production house obsessed with honest storytelling. Whether it’s a three-day wedding celebration, a packed cultural event, or a fast-paced brand campaign, we blend cinema-grade gear with an unobtrusive, story-first approach.
+        </p>
+        <div class="stats">
+          <div>
+            <strong>4K / 6K</strong>
+            <span>Cinema Delivery</span>
+          </div>
+          <div>
+            <strong>360°</strong>
+            <span>Photo & Video Crew</span>
+          </div>
+          <div>
+            <strong>Fast</strong>
+            <span>Reel Turnarounds</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking & Inquiry Section -->
+  <section id="book" class="section dark-section booking-section">
+    <div class="container booking-grid">
+      <div class="booking-info">
+        <p class="eyebrow">BOOKING & ENQUIRIES</p>
+        <h2>Book your wedding, event, or content shoot.</h2>
+        <p>
+          Tell us about your upcoming date, location, and vision. We respond to all booking inquiries within 24 hours with availability and custom packages.
+        </p>
+
+        <div class="contact-details">
+          <div>
+            <span class="label">Instagram</span>
+            <a href="https://instagram.com/unmatched" target="_blank" rel="noopener">@unmatched</a>
+          </div>
+          <div>
+            <span class="label">Direct Email</span>
+            <a href="mailto:bookings@unmatchedglims.com">bookings@unmatchedglims.com</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form uses Web3Forms (free static form endpoint - see setup guide) -->
+      <form id="bookingForm" class="booking-form" action="https://api.web3forms.com/submit" method="POST">
+        <!-- Replace YOUR_ACCESS_KEY_HERE with your key from web3forms.com -->
+        <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE" />
+        <input type="hidden" name="subject" value="New Booking Inquiry - Unmatched Glims" />
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone / WhatsApp *</label>
+            <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required />
+          </div>
+          <div class="form-group">
+            <label for="inquiryType">Booking Type *</label>
+            <select id="inquiryType" name="inquiry_type" required>
+              <option value="" disabled selected>Select category</option>
+              <option value="Wedding">Wedding (Film & Photo)</option>
+              <option value="Event">Event Coverage</option>
+              <option value="Content">Brand / Social Content</option>
+              <option value="Other">Other Production</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="eventDate">Shoot / Event Date</label>
+            <input type="date" id="eventDate" name="event_date" />
+          </div>
+          <div class="form-group">
+            <label for="location">City / Venue</label>
+            <input type="text" id="location" name="location" placeholder="e.g., Mumbai / Destination" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Tell us about your vision *</label>
+          <textarea id="message" name="message" rows="4" placeholder="Share event details, deliverables needed (reels, full film, photos), or estimated budget..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+          Send Booking Inquiry
+        </button>
+
+        <p id="formStatus" class="form-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Unmatched Glims. Film & Photo Production.</p>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#book">Book</a>
+        <a href="https://instagram.com/unmatched" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
