@@ -1,3 +1,6 @@
+Here is your complete, ready-to-paste **`index.html`** with your Web3Forms key (`ef6abef9-a832-4ea4-9381-5c73441cd710`), email (`era4production@gmail.com`), and Instagram (`@unmatched.glimpses`) all built in:
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -802,8 +805,7 @@
       </div>
 
       <form id="bookingForm" class="booking-form" action="https://api.web3forms.com/submit" method="POST">
-        <!-- Replace YOUR_ACCESS_KEY_HERE with your key from web3forms.com -->
-        <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE" />
+        <input type="hidden" name="access_key" value="ef6abef9-a832-4ea4-9381-5c73441cd710" />
         <input type="hidden" name="subject" value="New Booking Inquiry - Unmatched Glims" />
 
         <div class="form-row">
@@ -929,13 +931,6 @@
       e.preventDefault();
 
       const formData = new FormData(bookingForm);
-      const accessKey = formData.get('access_key');
-
-      if (!accessKey || accessKey === 'YOUR_ACCESS_KEY_HERE') {
-        formStatus.textContent = 'Form preview ready! Add your free Web3Forms access key in index.html to receive live emails.';
-        formStatus.className = 'form-status success';
-        return;
-      }
 
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending...';
@@ -968,3 +963,9 @@
   </script>
 </body>
 </html>
+```
+
+### Final Check
+1. Open **`index.html`** on GitHub → click the **Pencil icon** → replace everything with the code above → click **Commit changes**.
+2. Wait ~20 seconds, open **`https://unmatched-glims.vercel.app`**, and press **`Ctrl + Shift + R`**.
+3. Scroll to the bottom, submit a quick test inquiry, and check **`era4production@gmail.com`** (including Spam/Promotions for the very first email)!
