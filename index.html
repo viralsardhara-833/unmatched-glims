@@ -8,15 +8,597 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root {
+      --bg-dark: #131416;
+      --bg-surface: #1c1e22;
+      --bg-light: #f4f1ea;
+      --accent: #e67e35;
+      --accent-hover: #f08e48;
+      --text-light: #f4f1ea;
+      --text-muted: #a3a3a0;
+      --text-dark: #131416;
+      --border-dark: rgba(244, 241, 234, 0.12);
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'Space Grotesk', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: min(1180px, 90%);
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 5%;
+      background: rgba(19, 20, 22, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-light);
+    }
+
+    .brand-logo {
+      height: 38px;
+      width: 38px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border-dark);
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.03em;
+      text-transform: lowercase;
+    }
+
+    .brand-name span {
+      color: var(--accent);
+      margin-left: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-light);
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .btn-nav {
+      background: var(--accent);
+      color: var(--text-dark) !important;
+      padding: 0.55rem 1.2rem;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .btn-nav:hover {
+      background: var(--accent-hover);
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      width: 26px;
+      height: 2px;
+      background: var(--text-light);
+    }
+
+    /* Typography & Buttons */
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .eyebrow.dark {
+      color: var(--text-dark);
+      opacity: 0.75;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      line-height: 1.1;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 1.8rem;
+      border-radius: 4px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--text-dark);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border-dark);
+      color: var(--text-light);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 6rem;
+      background: radial-gradient(circle at 80% 20%, rgba(230, 126, 53, 0.14), transparent 45%);
+    }
+
+    .hero-content {
+      max-width: 850px;
+      margin-bottom: 4rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 .accent {
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      color: var(--text-muted);
+      max-width: 580px;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .hero-strip {
+      border-top: 1px solid var(--border-dark);
+      border-bottom: 1px solid var(--border-dark);
+      padding: 1.1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    .section {
+      padding: 6rem 0;
+    }
+
+    .light-section {
+      background: var(--bg-light);
+      color: var(--text-dark);
+    }
+
+    .orange-section {
+      background: var(--accent);
+      color: var(--text-dark);
+    }
+
+    .section-header {
+      margin-bottom: 3rem;
+    }
+
+    .row-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: #ffffff;
+      border: 1px solid rgba(19, 20, 22, 0.1);
+      padding: 2.2rem;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .highlight-card {
+      background: var(--bg-dark);
+      color: var(--text-light);
+    }
+
+    .service-num {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .service-card h3 {
+      font-size: 1.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .service-card p {
+      opacity: 0.8;
+      margin-bottom: 2rem;
+    }
+
+    .service-link {
+      text-decoration: none;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Portfolio */
+    .filter-buttons {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border-dark);
+      color: var(--text-light);
+      padding: 0.5rem 1.1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--text-dark);
+      font-weight: 700;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .work-card {
+      background: var(--bg-surface);
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border-dark);
+      transition: transform 0.3s ease;
+    }
+
+    .work-card.hide {
+      display: none;
+    }
+
+    .work-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .work-thumb {
+      height: 240px;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.4s ease;
+    }
+
+    .work-card:hover .work-thumb {
+      transform: scale(1.04);
+    }
+
+    .work-info {
+      padding: 1.3rem;
+    }
+
+    .work-info .tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .work-info h3 {
+      font-size: 1.2rem;
+      margin-top: 0.4rem;
+    }
+
+    /* Behind section */
+    .behind-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .behind-text p {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stats {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .stats strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+    }
+
+    .stats span {
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* Booking Form */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .booking-info h2 {
+      margin-bottom: 1rem;
+    }
+
+    .booking-info p {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      border-top: 1px solid var(--border-dark);
+      padding-top: 1.5rem;
+    }
+
+    .contact-details .label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .contact-details a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .contact-details a:hover {
+      color: var(--accent);
+    }
+
+    .booking-form {
+      background: var(--bg-surface);
+      padding: 2.2rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-dark);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 0.45rem;
+      color: var(--text-light);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.85rem;
+      background: var(--bg-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 4px;
+      color: var(--text-light);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .form-status {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    .form-status.success {
+      color: #6ee7b7;
+    }
+
+    .form-status.error {
+      color: #fca5a5;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border-dark);
+      padding: 2rem 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Responsive */
+    @media (max-width: 850px) {
+      .behind-grid,
+      .booking-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--bg-dark);
+        flex-direction: column;
+        padding: 1.5rem 5%;
+        border-bottom: 1px solid var(--border-dark);
+        gap: 1.2rem;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+    }
+  </style>
 </head>
 <body>
 
   <!-- Navigation -->
   <header class="navbar">
     <a href="#" class="brand">
-      <!-- Replace src with your logo file, or keep text fallback -->
-      <img src="logo.png" alt="Unmatched Glims Logo" class="brand-logo" onerror="this.style.display='none'" />
+      <img src="logo.png" alt="Unmatched Glims Logo" width="38" height="38" class="brand-logo" onerror="this.style.display='none'" />
       <span class="brand-name">unmatched<span>glims</span></span>
     </a>
 
@@ -117,7 +699,6 @@
       </div>
 
       <div class="work-grid">
-        <!-- Replace background-image URLs with your actual photos or video thumbnails -->
         <div class="work-card" data-category="weddings">
           <div class="work-thumb" style="background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80');"></div>
           <div class="work-info">
@@ -211,16 +792,15 @@
         <div class="contact-details">
           <div>
             <span class="label">Instagram</span>
-            <a href="https://instagram.com/unmatched" target="_blank" rel="noopener">@unmatched</a>
+            <a href="https://instagram.com/unmatched.glimpses" target="_blank" rel="noopener">@unmatched.glimpses</a>
           </div>
           <div>
             <span class="label">Direct Email</span>
-            <a href="mailto:bookings@unmatchedglims.com">bookings@unmatchedglims.com</a>
+            <a href="mailto:era4production@gmail.com">era4production@gmail.com</a>
           </div>
         </div>
       </div>
 
-      <!-- Form uses Web3Forms (free static form endpoint - see setup guide) -->
       <form id="bookingForm" class="booking-form" action="https://api.web3forms.com/submit" method="POST">
         <!-- Replace YOUR_ACCESS_KEY_HERE with your key from web3forms.com -->
         <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE" />
@@ -287,11 +867,104 @@
         <a href="#services">Services</a>
         <a href="#work">Work</a>
         <a href="#book">Book</a>
-        <a href="https://instagram.com/unmatched" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://instagram.com/unmatched.glimpses" target="_blank" rel="noopener">Instagram</a>
       </div>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+      });
+    });
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const workCards = document.querySelectorAll('.work-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+
+        workCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.classList.remove('hide');
+          } else {
+            card.classList.add('hide');
+          }
+        });
+      });
+    });
+
+    const serviceLinks = document.querySelectorAll('.service-link');
+    const inquirySelect = document.getElementById('inquiryType');
+
+    serviceLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        const selectedService = link.getAttribute('data-service');
+        if (selectedService && inquirySelect) {
+          inquirySelect.value = selectedService;
+        }
+      });
+    });
+
+    const bookingForm = document.getElementById('bookingForm');
+    const formStatus = document.getElementById('formStatus');
+    const submitBtn = document.getElementById('submitBtn');
+
+    bookingForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(bookingForm);
+      const accessKey = formData.get('access_key');
+
+      if (!accessKey || accessKey === 'YOUR_ACCESS_KEY_HERE') {
+        formStatus.textContent = 'Form preview ready! Add your free Web3Forms access key in index.html to receive live emails.';
+        formStatus.className = 'form-status success';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      formStatus.textContent = '';
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          formStatus.textContent = 'Thank you! Your booking inquiry has been sent. We will reply within 24 hours.';
+          formStatus.className = 'form-status success';
+          bookingForm.reset();
+        } else {
+          formStatus.textContent = result.message || 'Something went wrong. Please try again.';
+          formStatus.className = 'form-status error';
+        }
+      } catch (error) {
+        formStatus.textContent = 'Network error. Please email us directly at era4production@gmail.com.';
+        formStatus.className = 'form-status error';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Booking Inquiry';
+      }
+    });
+  </script>
 </body>
 </html>
